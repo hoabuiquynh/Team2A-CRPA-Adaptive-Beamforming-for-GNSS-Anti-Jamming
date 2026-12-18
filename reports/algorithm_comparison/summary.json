@@ -1,0 +1,18 @@
+{
+    "Baseline MVDR": {
+        "jammer_suppression_db": 31.61206991895591,
+        "input_inr_db": 12.499696814212031,
+        "output_inr_db": -19.09814276929125,
+        "inr_improvement_db": 31.597839583503287,
+        "null_depth_db": 37.11066846285867,
+        "noise_output_power": 0.9972908631176576
+    },
+    "Advanced Robust MVDR": {
+        "jammer_suppression_db": 34.09411192159382,
+        "input_inr_db": 12.499696814212031,
+        "output_inr_db": -21.576960636911593,
+        "inr_improvement_db": 34.07665745112362,
+        "null_depth_db": 39.583429250470886,
+        "noise_output_power": 0.9965501193417815
+    }
+}
