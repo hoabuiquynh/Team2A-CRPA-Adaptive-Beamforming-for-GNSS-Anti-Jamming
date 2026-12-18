@@ -1,0 +1,54 @@
+{
+  "dataset": "advanced",
+  "waveform": "CW",
+  "scenario": "scenario_0866",
+  "metadata": {
+    "scenario_id": 866,
+    "waveform": "CW",
+    "jnr_db": 0,
+    "jammer_power": 1.0,
+    "noise_power": 1.0,
+    "jammer_frequency": 100000.0,
+    "initial_phase": 2.1854709245386,
+    "seed": 1575835277,
+    "theta_deg": 49.0
+  },
+  "algorithms": {
+    "Baseline MVDR": {
+      "diagonal_loading": null,
+      "metrics": {
+        "output_sinr_db": null,
+        "sinr_improvement_db": null,
+        "look_gain_db": -0.26126645747226596,
+        "jammer_suppression_db": 16.755417833255528,
+        "input_inr_db": -0.017445635050535202,
+        "output_inr_db": -16.933879821489906,
+        "inr_improvement_db": 16.91643418643937,
+        "null_depth_db": 22.652438394647277,
+        "jammer_input_power": 1.0,
+        "jammer_output_power": 0.02110854101478079,
+        "noise_input_power": 1.0040251016616821,
+        "noise_output_power": 1.0419483681434651,
+        "weight_norm": 0.5152681840938256
+      }
+    },
+    "Advanced Robust MVDR": {
+      "diagonal_loading": 0.0,
+      "metrics": {
+        "output_sinr_db": null,
+        "sinr_improvement_db": null,
+        "look_gain_db": -0.26369373020035547,
+        "jammer_suppression_db": 16.875693776410955,
+        "input_inr_db": -0.017445635050535202,
+        "output_inr_db": -17.053635787601845,
+        "inr_improvement_db": 17.03619015255131,
+        "null_depth_db": 22.771712928595495,
+        "jammer_input_power": 1.0,
+        "jammer_output_power": 0.02053197006302005,
+        "noise_input_power": 1.0040251016616821,
+        "noise_output_power": 1.0418236240304668,
+        "weight_norm": 0.5154121959605341
+      }
+    }
+  }
+}

@@ -1,23 +1,55 @@
 project:
-  name: "DSP Challenge"
-  group_id: "TODO"
-  topic: "TODO"
-  interface_version: "0.1.0"
+  name: "CRPA Adaptive Beamforming for GNSS Anti-Jamming"
+  group_id: "Team2A"
+  topic: "Adaptive Beamforming"
+  interface_version: "1.0"
 
 runtime:
-  language: "TODO"
-  entrypoint: "TODO"
-  command: "TODO"
-  max_runtime_seconds: null
+  language: "Python"
+  python_version: "3.10-3.12"
+  entrypoint: "serve.py"
+  command: "python serve.py"
+  url: "http://localhost:8000/"
 
 data:
-  sampling_rate_hz: null
-  units: "TODO"
-  baseline_generator_command: "TODO"
-  advanced_generator_command: "TODO"
+  antenna_count: 4
+  array_geometry: "UCA"
+  carrier_frequency_hz: 1575420000
+  sampling_rate_hz: 1000000
+  samples_per_scenario: 1024
+  jammer_count: 1
+  jammer_reference_frequency_hz: 100000
+  reference_direction_deg: 0
+  background_noise_power: 1.0
+  waveforms:
+    - "CW"
+    - "CHIRP"
+    - "COMPOSITE"
+  baseline:
+    path: "data/baseline"
+    scenarios:
+      CW: 2
+      CHIRP: 3
+      COMPOSITE: 3
+    jnr_db: 20
+    jammer_aoa_deg: 60
+    command: "python -m src.data_generator.generate_baseline"
+  advanced:
+    path: "data/advanced"
+    scenarios:
+      CW: 334
+      CHIRP: 333
+      COMPOSITE: 333
+    total_scenarios: 1000
+    jnr_levels_db: [-5, 0, 5, 10, 15, 20, 25, 30]
+    command: "python -m src.data_generator.generate_upgraded"
+
+algorithms:
+  - "Baseline MVDR"
+  - "Advanced Robust MVDR"
 
 evaluation:
-  command: "TODO"
-  primary_metric: "TODO"
-  higher_is_better: null
-
+  command: "python -m src.evaluator.evaluate_dataset --dataset advanced"
+  primary_metric: "jammer_suppression_db"
+  higher_is_better: true
+  pass_condition: "output_inr_db <= 0"

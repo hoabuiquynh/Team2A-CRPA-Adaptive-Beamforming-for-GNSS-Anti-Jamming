@@ -1,0 +1,20 @@
+{
+  "algorithm": "Standard MVDR",
+  "version": "Baseline v1",
+  "dataset": "data/baseline",
+  "num_scenarios": 8,
+  "waveforms": {
+    "CW": 2,
+    "CHIRP": 3,
+    "COMPOSITE": 3
+  },
+  "average_metrics": {
+    "jammer_suppression_db": 50.4725,
+    "input_inr_db": 20.0097,
+    "output_inr_db": -30.4959,
+    "inr_improvement_db": 50.5056,
+    "null_depth_db": 56.4836,
+    "noise_output_power": 1.0056
+  },
+  "evaluation_status": "PASS"
+}

@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="vi">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="Team2A - CRPA Adaptive Beamforming for GNSS Anti-Jamming" name="description"/>
+  <title>
+   Team2A | CRPA Adaptive Beamforming
+  </title>
+  <link href="assets/css/style.css" rel="stylesheet"/>
+  <style>
+   .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}.page-section .panel{padding:20px;margin-bottom:16px;min-width:0}.page-section canvas{width:100%}#v-polar{aspect-ratio:1}.page-section table{width:100%;border-collapse:collapse}.page-section td,.page-section th{padding:8px;border-bottom:1px solid var(--border);text-align:left}.bar{height:6px;margin:3px 0;background:#35d6e7}.bar+.bar{background:#45d6a2}.pg-btn,#v-alg{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-top:8px}
+  </style>
+ </head>
+ <body>
+  <div class="app-shell">
+   <aside class="sidebar">
+    <div class="brand">
+     <div class="brand-icon">
+      T2A
+     </div>
+     <div>
+      <h1>
+       TEAM 2A
+      </h1>
+      <span>
+       DSP PROJECT · 2026
+      </span>
+     </div>
+    </div>
+    <div class="sidebar-label">
+     PROJECT NAVIGATION
+    </div>
+    <nav class="navigation">
+     <a class="nav-link active" data-section="overview" href="#overview">
+      <span class="nav-icon">
+       ⌂
+      </span>
+      <span>
+       Overview
+      </span>
+     </a>
+     <a class="nav-link" data-section="theory" href="#theory">
+      <span class="nav-icon">
+       ◈
+      </span>
+      <span>
+       Theory
+      </span>
+     </a>
+     <a class="nav-link" data-section="array" href="#array">
+      <span class="nav-icon">
+       ◎
+      </span>
+      <span>
+       Antenna Array
+      </span>
+     </a>
+     <a class="nav-link" data-section="dataset" href="#dataset">
+      <span class="nav-icon">
+       ▤
+      </span>
+      <span>
+       Dataset
+      </span>
+     </a>
+     <a class="nav-link" data-section="algorithms" href="#algorithms">
+      <span class="nav-icon">
+       ⌘
+      </span>
+      <span>
+       Algorithms
+      </span>
+     </a>
+     <a class="nav-link" data-section="simulator" href="#simulator">
+      <span class="nav-icon">
+       ▶
+      </span>
+      <span>
+       Simulator
+      </span>
+     </a>
+     <a class="nav-link" data-section="visualization" href="#visualization">
+      <span class="nav-icon">
+       ⌁
+      </span>
+      <span>
+       Visualization
+      </span>
+     </a>
+     <a class="nav-link" data-section="evaluation" href="#evaluation">
+      <span class="nav-icon">
+       ▥
+      </span>
+      <span>
+       Evaluation
+      </span>
+     </a>
+    </nav>
+    <div class="sidebar-bottom">
+     <div class="status-indicator">
+      <span class="status-dot">
+      </span>
+      <span>
+       PROJECT ACTIVE
+      </span>
+     </div>
+     <p>
+      Digital Signal Processing
+     </p>
+     <p class="muted">
+      CRPA Adaptive Beamforming
+     </p>
+    </div>
+   </aside>
+   <main class="main-content">
+    <header class="topbar">
+     <div class="breadcrumb">
+      <span>
+       TEAM 2A
+      </span>
+      <span class="breadcrumb-separator">
+       /
+      </span>
+      <span id="current-page">
+       Overview
+      </span>
+     </div>
+     <div class="topbar-right">
+      <span class="version-tag">
+       VERSION 1.0
+      </span>
+      <button class="language-button" id="language-toggle">
+       VI / EN
+      </button>
+     </div>
+    </header>
+    <section class="page-section active" id="overview">
+     <div class="hero">
+      <div class="eyebrow">
+       <span class="eyebrow-line">
+       </span>
+       DIGITAL SIGNAL PROCESSING PROJECT
+      </div>
+      <h2>
+       CRPA
+       <span class="text-accent">
+        ADAPTIVE
+       </span>
+       <br/>
+       BEAMFORMING
+      </h2>
+      <p class="hero-description" data-en="Exploring adaptive beamforming techniques using CRPA antenna arrays to detect and suppress interfering signals." data-vi="Nghiên cứu kỹ thuật tạo búp sóng thích nghi sử dụng mảng anten CRPA nhằm phát hiện và triệt tiêu tín hiệu gây nhiễu.">
+       Nghiên cứu kỹ thuật tạo búp sóng thích nghi sử dụng mảng anten CRPA nhằm phát hiện và triệt tiêu tín hiệu gây nhiễu.
+      </p>
+      <div class="hero-tags">
+       <span>
+        CRPA
+       </span>
+       <span>
+        ADAPTIVE BEAMFORMING
+       </span>
+       <span>
+        GNSS ANTI-JAMMING
+       </span>
+      </div>
+      <div class="hero-meta">
+       <div>
+        <span class="meta-label">
+         PROJECT GROUP
+        </span>
+        <strong>
+         TEAM 2A
+        </strong>
+       </div>
+       <div>
+        <span class="meta-label">
+         DOMAIN
+        </span>
+        <strong>
+         Digital Signal Processing
+        </strong>
+       </div>
+       <div>
+        <span class="meta-label">
+         YEAR
+        </span>
+        <strong>
+         2026
+        </strong>
+       </div>
+      </div>
+     </div>
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        SYSTEM OVERVIEW
+       </span>
+       <h3 data-en="System Overview" data-vi="Tổng quan hệ thống">
+        Tổng quan hệ thống
+       </h3>
+      </div>
+      <span class="section-index">
+       01 / 08
+      </span>
+     </div>
+     <div class="stats-grid">
+      <article class="stat-card">
+       <span class="stat-label">
+        ANTENNA ELEMENTS
+       </span>
+       <strong class="stat-value">
+        04
+       </strong>
+       <span class="stat-note">
+        Uniform Circular Array
+       </span>
+      </article>
+      <article class="stat-card">
+       <span class="stat-label">
+        SAMPLE RATE
+       </span>
+       <strong class="stat-value">
+        1
+        <span class="stat-unit">
+         MHz
+        </span>
+       </strong>
+       <span class="stat-note">
+        Sampling frequency
+       </span>
+      </article>
+      <article class="stat-card">
+       <span class="stat-label">
+        SAMPLE LENGTH
+       </span>
+       <strong class="stat-value">
+        1024
+       </strong>
+       <span class="stat-note">
+        Samples per scenario
+       </span>
+      </article>
+      <article class="stat-card">
+       <span class="stat-label">
+        ALGORITHMS
+       </span>
+       <strong class="stat-value">
+        02
+       </strong>
+       <span class="stat-note">
+        Baseline &amp; Advanced
+       </span>
+      </article>
+     </div>
+     <div class="content-grid">
+      <article class="panel project-panel">
+       <div class="panel-header">
+        <div>
+         <span class="section-kicker">
+          01 — INTRODUCTION
+         </span>
+         <h3 data-en="Project Introduction" data-vi="Giới thiệu đề tài">
+          Giới thiệu đề tài
+         </h3>
+        </div>
+        <span class="panel-symbol">
+         ◈
+        </span>
+       </div>
+       <p data-en="CRPA (Controlled Reception Pattern Antenna) combines multiple antenna elements with signal processing algorithms to control its spatial reception pattern." data-vi="CRPA (Controlled Reception Pattern Antenna) sử dụng nhiều phần tử anten kết hợp với thuật toán xử lý tín hiệu để điều khiển đặc tính thu theo không gian.">
+        CRPA (Controlled Reception Pattern Antenna) sử dụng nhiều phần tử anten kết hợp với thuật toán xử lý tín hiệu để điều khiển đặc tính thu theo không gian.
+       </p>
+       <p data-en="This project focuses on adaptive beamforming, simulating one jammer source with Gaussian background noise and evaluating the interference suppression performance of different algorithms." data-vi="Trong đề tài này, nhóm tập trung nghiên cứu Adaptive Beamforming, mô phỏng một nguồn gây nhiễu cùng nhiễu nền Gaussian và đánh giá khả năng triệt nhiễu của các thuật toán.">
+        Trong đề tài này, nhóm tập trung nghiên cứu Adaptive Beamforming, mô phỏng một nguồn gây nhiễu cùng nhiễu nền Gaussian và đánh giá khả năng triệt nhiễu của các thuật toán.
+       </p>
+      </article>
+      <article class="panel objective-panel">
+       <div class="panel-header">
+        <div>
+         <span class="section-kicker">
+          02 — OBJECTIVES
+         </span>
+         <h3 data-en="Research Objectives" data-vi="Mục tiêu nghiên cứu">
+          Mục tiêu nghiên cứu
+         </h3>
+        </div>
+        <span class="panel-symbol">
+         ⌖
+        </span>
+       </div>
+       <ul class="objective-list">
+        <li data-en="Model a 4-element Uniform Circular Array." data-vi="Mô hình hóa mảng anten UCA 4 phần tử.">
+         Mô hình hóa mảng anten UCA 4 phần tử.
+        </li>
+        <li data-en="Generate CW, Chirp and Composite datasets." data-vi="Xây dựng bộ dữ liệu CW, Chirp và Composite.">
+         Xây dựng bộ dữ liệu CW, Chirp và Composite.
+        </li>
+        <li data-en="Implement and compare two beamforming algorithms." data-vi="Triển khai và so sánh hai thuật toán beamforming.">
+         Triển khai và so sánh hai thuật toán beamforming.
+        </li>
+        <li data-en="Evaluate jammer suppression and background noise preservation." data-vi="Đánh giá khả năng triệt nhiễu và bảo toàn nhiễu nền.">
+         Đánh giá khả năng triệt nhiễu và bảo toàn nhiễu nền.
+        </li>
+       </ul>
+      </article>
+     </div>
+     <div class="panel workflow-panel">
+      <div class="panel-header">
+       <div>
+        <span class="section-kicker">
+         03 — PROCESSING PIPELINE
+        </span>
+        <h3 data-en="Signal Processing Pipeline" data-vi="Quy trình xử lý tín hiệu">
+         Quy trình xử lý tín hiệu
+        </h3>
+       </div>
+      </div>
+      <div class="pipeline">
+       <div class="pipeline-step">
+        <span class="pipeline-number">
+         01
+        </span>
+        <strong>
+         Signal Input
+        </strong>
+        <small>
+         Jammer + Noise
+        </small>
+       </div>
+       <span class="pipeline-arrow">
+        →
+       </span>
+       <div class="pipeline-step">
+        <span class="pipeline-number">
+         02
+        </span>
+        <strong>
+         Antenna Array
+        </strong>
+        <small>
+         4-element UCA
+        </small>
+       </div>
+       <span class="pipeline-arrow">
+        →
+       </span>
+       <div class="pipeline-step">
+        <span class="pipeline-number">
+         03
+        </span>
+        <strong>
+         Beamforming
+        </strong>
+        <small>
+         MVDR Algorithms
+        </small>
+       </div>
+       <span class="pipeline-arrow">
+        →
+       </span>
+       <div class="pipeline-step">
+        <span class="pipeline-number">
+         04
+        </span>
+        <strong>
+         Evaluation
+        </strong>
+        <small>
+         Performance Metrics
+        </small>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="page-section" id="theory">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        FOUNDATION
+       </span>
+       <h2 data-en="Theoretical Foundation" data-vi="Cơ sở lý thuyết">
+        Cơ sở lý thuyết
+       </h2>
+       <p data-en="Fundamental principles of antenna arrays and adaptive beamforming." data-vi="Các nguyên lý nền tảng của mảng anten và tạo búp sóng thích nghi.">
+        Các nguyên lý nền tảng của mảng anten và tạo búp sóng thích nghi.
+       </p>
+      </div>
+      <span class="section-index">
+       02 / 08
+      </span>
+     </div>
+     <div class="panel">
+      <h3>
+       CRPA — Controlled Reception Pattern Antenna
+      </h3>
+      <p data-en="CRPA is a multi-element antenna system that controls its spatial reception pattern through adaptive signal processing." data-vi="CRPA là hệ thống anten nhiều phần tử có khả năng điều khiển mẫu thu không gian thông qua xử lý tín hiệu thích nghi.">
+       CRPA là hệ thống anten nhiều phần tử có khả năng điều khiển mẫu thu không gian thông qua xử lý tín hiệu thích nghi.
+      </p>
+     </div>
+     <div class="panel">
+      <h3>
+       Adaptive Beamforming
+      </h3>
+      <p data-en="Beamforming combines signals from multiple antennas using complex weights to preserve a reference direction while attenuating interference from other directions." data-vi="Beamforming kết hợp tín hiệu từ nhiều anten bằng các trọng số phức để tăng cường hướng tham chiếu và suy giảm tín hiệu đến từ hướng gây nhiễu.">
+       Beamforming kết hợp tín hiệu từ nhiều anten bằng các trọng số phức để tăng cường hướng tham chiếu và suy giảm tín hiệu đến từ hướng gây nhiễu.
+      </p>
+      <div class="equation">
+       y[n] = wᴴ x[n]
+      </div>
+     </div>
+     <div class="panel">
+      <h3>
+       Minimum Variance Distortionless Response (MVDR)
+      </h3>
+      <div class="equation">
+       min wᴴ R w   subject to   wᴴ a(θ₀) = 1
+      </div>
+      <p data-en="MVDR minimizes output power while maintaining a distortionless response in the reference direction." data-vi="MVDR tối thiểu hóa công suất đầu ra trong khi duy trì đáp ứng không méo tại hướng tham chiếu.">
+       MVDR tối thiểu hóa công suất đầu ra trong khi duy trì đáp ứng không méo tại hướng tham chiếu.
+      </p>
+     </div>
+    </section>
+    <section class="page-section" id="array">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        ARRAY GEOMETRY
+       </span>
+       <h2 data-en="Antenna Array" data-vi="Mảng anten">
+        Mảng anten
+       </h2>
+       <p data-en="Four-element Uniform Circular Array (UCA) configuration." data-vi="Cấu hình Uniform Circular Array (UCA) gồm bốn phần tử anten.">
+        Cấu hình Uniform Circular Array (UCA) gồm bốn phần tử anten.
+       </p>
+      </div>
+      <span class="section-index">
+       03 / 08
+      </span>
+     </div>
+     <div class="content-grid">
+      <div class="panel">
+       <h3>
+        Uniform Circular Array
+       </h3>
+       <div class="array-visual" id="array-visual">
+        <div class="array-circle">
+        </div>
+        <span class="antenna-point antenna-1">
+         A1
+        </span>
+        <span class="antenna-point antenna-2">
+         A2
+        </span>
+        <span class="antenna-point antenna-3">
+         A3
+        </span>
+        <span class="antenna-point antenna-4">
+         A4
+        </span>
+        <span class="array-center">
+         O
+        </span>
+       </div>
+       <p class="visual-caption">
+        Top view · XY plane · Not to scale
+       </p>
+      </div>
+      <div class="panel">
+       <h3 data-en="Configuration Parameters" data-vi="Thông số cấu hình">
+        Thông số cấu hình
+       </h3>
+       <div class="parameter-list">
+        <div>
+         <span>
+          Number of elements
+         </span>
+         <strong>
+          4
+         </strong>
+        </div>
+        <div>
+         <span>
+          Carrier frequency
+         </span>
+         <strong>
+          1575.42 MHz
+         </strong>
+        </div>
+        <div>
+         <span>
+          Wavelength
+         </span>
+         <strong>
+          ≈ 0.1904 m
+         </strong>
+        </div>
+        <div>
+         <span>
+          Element spacing
+         </span>
+         <strong>
+          λ / 2
+         </strong>
+        </div>
+        <div>
+         <span>
+          Array radius
+         </span>
+         <strong>
+          d / √2
+         </strong>
+        </div>
+        <div>
+         <span>
+          Reference direction
+         </span>
+         <strong>
+          0°
+         </strong>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="panel">
+      <h3>
+       Steering Vector
+      </h3>
+      <div class="equation">
+       aₘ(θ) = exp[-j(2π/λ)(xₘ cos θ + yₘ sin θ)]
+      </div>
+      <p data-en="Antenna positions are defined in the XY coordinate system. The 0° reference lies on the +X axis, with angles increasing counterclockwise." data-vi="Vị trí anten được xác định trong hệ tọa độ XY. Góc 0° nằm trên trục +X và chiều tăng góc ngược chiều kim đồng hồ.">
+       Vị trí anten được xác định trong hệ tọa độ XY. Góc 0° nằm trên trục +X và chiều tăng góc ngược chiều kim đồng hồ.
+      </p>
+     </div>
+    </section>
+    <section class="page-section" id="dataset">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        DATA GENERATION
+       </span>
+       <h2 data-en="Dataset" data-vi="Bộ dữ liệu">
+        Bộ dữ liệu
+       </h2>
+       <p data-en="Simulated jammer waveforms and dataset organization." data-vi="Các dạng tín hiệu gây nhiễu và cấu trúc dữ liệu mô phỏng.">
+        Các dạng tín hiệu gây nhiễu và cấu trúc dữ liệu mô phỏng.
+       </p>
+      </div>
+      <span class="section-index">
+       04 / 08
+      </span>
+     </div>
+     <div class="stats-grid">
+      <article class="stat-card">
+       <span class="stat-label">
+        BASELINE DATASET
+       </span>
+       <strong class="stat-value">
+        08
+       </strong>
+       <span class="stat-note">
+        Scenarios
+       </span>
+      </article>
+      <article class="stat-card">
+       <span class="stat-label">
+        ADVANCED DATASET
+       </span>
+       <strong class="stat-value">
+        1,000
+       </strong>
+       <span class="stat-note">
+        Scenarios
+       </span>
+      </article>
+      <article class="stat-card">
+       <span class="stat-label">
+        JNR LEVELS
+       </span>
+       <strong class="stat-value">
+        08
+       </strong>
+       <span class="stat-note">
+        −5 dB to 30 dB
+       </span>
+      </article>
+      <article class="stat-card">
+       <span class="stat-label">
+        WAVEFORM TYPES
+       </span>
+       <strong class="stat-value">
+        03
+       </strong>
+       <span class="stat-note">
+        CW · Chirp · Composite
+       </span>
+      </article>
+     </div>
+     <div class="content-grid">
+      <article class="panel">
+       <h3>
+        CW — Continuous Wave
+       </h3>
+       <p data-en="A continuous-wave signal with a fixed frequency." data-vi="Tín hiệu sóng liên tục có tần số cố định.">
+        Tín hiệu sóng liên tục có tần số cố định.
+       </p>
+       <div class="wave-label">
+        REFERENCE FREQUENCY: 100 kHz
+       </div>
+      </article>
+      <article class="panel">
+       <h3>
+        Chirp — Frequency Sweep
+       </h3>
+       <p data-en="A signal whose frequency changes linearly over time." data-vi="Tín hiệu có tần số thay đổi tuyến tính theo thời gian.">
+        Tín hiệu có tần số thay đổi tuyến tính theo thời gian.
+       </p>
+       <div class="wave-label">
+        VARIABLE BANDWIDTH
+       </div>
+      </article>
+     </div>
+     <article class="panel">
+      <h3>
+       Composite Signal
+      </h3>
+      <p data-en="The Composite waveform combines CW and Chirp components and is modeled as a single jammer source." data-vi="Tín hiệu Composite kết hợp thành phần CW và Chirp, được mô hình hóa như một nguồn gây nhiễu duy nhất.">
+       Tín hiệu Composite kết hợp thành phần CW và Chirp, được mô hình hóa như một nguồn gây nhiễu duy nhất.
+      </p>
+     </article>
+    </section>
+    <section class="page-section" id="algorithms">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        BEAMFORMING METHODS
+       </span>
+       <h2 data-en="Algorithms" data-vi="Thuật toán">
+        Thuật toán
+       </h2>
+       <p data-en="Comparison between baseline MVDR and advanced Robust MVDR." data-vi="So sánh thuật toán MVDR cơ sở và Robust MVDR cải tiến.">
+        So sánh thuật toán MVDR cơ sở và Robust MVDR cải tiến.
+       </p>
+      </div>
+      <span class="section-index">
+       05 / 08
+      </span>
+     </div>
+     <div class="content-grid">
+      <article class="panel algorithm-card">
+       <span class="algorithm-tag">
+        BASELINE
+       </span>
+       <h3>
+        MVDR Beamformer
+       </h3>
+       <div class="equation">
+        w = R⁻¹a / (aᴴR⁻¹a)
+       </div>
+       <p data-en="Uses the sample covariance matrix and fixed diagonal loading." data-vi="Sử dụng ma trận hiệp phương sai mẫu và kỹ thuật tải đường chéo cố định.">
+        Sử dụng ma trận hiệp phương sai mẫu và kỹ thuật tải đường chéo cố định.
+       </p>
+      </article>
+      <article class="panel algorithm-card advanced-card">
+       <span class="algorithm-tag">
+        ADVANCED
+       </span>
+       <h3>
+        Robust MVDR
+       </h3>
+       <div class="equation">
+        R' = R + δI
+       </div>
+       <p data-en="Uses adaptive diagonal loading to improve numerical stability during matrix inversion." data-vi="Sử dụng adaptive diagonal loading nhằm cải thiện độ ổn định số của phép nghịch đảo ma trận.">
+        Sử dụng adaptive diagonal loading nhằm cải thiện độ ổn định số của phép nghịch đảo ma trận.
+       </p>
+      </article>
+     </div>
+     <div class="panel">
+      <h3 data-en="Processing Principle" data-vi="Nguyên tắc xử lý">
+       Nguyên tắc xử lý
+      </h3>
+      <p data-en="Algorithms only use input data X and permitted system configuration. Ground Truth is accessed only during evaluation, after the weights and output signal have been produced." data-vi="Thuật toán chỉ sử dụng dữ liệu đầu vào X và thông tin cấu hình hệ thống được cho phép. Ground Truth chỉ được sử dụng ở bước đánh giá sau khi thuật toán đã tạo ra trọng số và tín hiệu đầu ra.">
+       Thuật toán chỉ sử dụng dữ liệu đầu vào X và thông tin cấu hình hệ thống được cho phép. Ground Truth chỉ được sử dụng ở bước đánh giá sau khi thuật toán đã tạo ra trọng số và tín hiệu đầu ra.
+      </p>
+     </div>
+    </section>
+    <section class="page-section" id="simulator">
+     <h2>
+      CRPA Lab
+     </h2>
+     <p data-en="See how CRPA rejects interference." data-vi="Xem hệ thống 4 anten thu tín hiệu, tạo búp sóng và triệt nguồn gây nhiễu.">
+      Xem hệ thống 4 anten thu tín hiệu, tạo búp sóng và triệt nguồn gây nhiễu.
+     </p>
+     <nav class="steps">
+      <button data-step="0" type="button">
+       <b>
+        1
+       </b>
+       <span data-en="Scenario" data-vi="Kịch bản">
+        Kịch bản
+       </span>
+      </button>
+      <button data-step="1" type="button">
+       <b>
+        2
+       </b>
+       <span data-en="System" data-vi="Hệ thống">
+        Hệ thống
+       </span>
+      </button>
+      <button data-step="2" type="button">
+       <b>
+        3
+       </b>
+       <span data-en="Reception" data-vi="Thu tín hiệu">
+        Thu tín hiệu
+       </span>
+      </button>
+      <button data-step="3" type="button">
+       <b>
+        4
+       </b>
+       <span data-en="Before" data-vi="Trước xử lý">
+        Trước xử lý
+       </span>
+      </button>
+      <button data-step="4" type="button">
+       <b>
+        5
+       </b>
+       <span data-en="Algorithms" data-vi="Thuật toán">
+        Thuật toán
+       </span>
+      </button>
+      <button data-step="5" type="button">
+       <b>
+        6
+       </b>
+       <span data-en="After" data-vi="Sau xử lý">
+        Sau xử lý
+       </span>
+      </button>
+      <button data-step="6" type="button">
+       <b>
+        7
+       </b>
+       <span data-en="Metrics" data-vi="Đánh giá">
+        Đánh giá
+       </span>
+      </button>
+      <button data-step="7" type="button">
+       <b>
+        8
+       </b>
+       <span data-en="Compare" data-vi="So sánh">
+        So sánh
+       </span>
+      </button>
+     </nav>
+     <div class="panel step" data-panel="0">
+      <h3 data-en="Configure your scenario" data-vi="Chọn kịch bản">
+       Chọn kịch bản
+      </h3>
+      <p class="simple" data-en="CW: fixed frequency. Chirp: time-varying frequency. Composite: CW + Chirp. JNR: jammer power relative to noise." data-vi="CW: tần số cố định. Chirp: tần số thay đổi theo thời gian. Composite: CW + Chirp. JNR: công suất jammer so với nhiễu nền.">
+       CW: tần số cố định. Chirp: tần số thay đổi theo thời gian. Composite: CW + Chirp. JNR: công suất jammer so với nhiễu nền.
+      </p>
+      <details>
+       <summary data-en="Technical details" data-vi="Giải thích kỹ thuật">
+        Giải thích kỹ thuật
+       </summary>
+       <p>
+        Góc AoA và JNR lấy từ kịch bản đã tính sẵn bằng Python. Random chỉ chọn trong tập có sẵn.
+       </p>
+      </details>
+      <p>
+       <small>
+        <abbr title="Angle of Arrival: góc tín hiệu đến">
+         AoA
+        </abbr>
+        ·
+        <abbr title="Jammer-to-Noise Ratio: công suất jammer so với nhiễu nền">
+         JNR
+        </abbr>
+        ·
+        <abbr title="Interference-to-Noise Ratio: công suất can nhiễu so với nhiễu nền">
+         INR
+        </abbr>
+        ·
+        <abbr title="Góc mà anten gần như không thu tín hiệu">
+         Null
+        </abbr>
+        ·
+        <abbr title="Giữ nguyên hướng mong muốn, giảm tối đa công suất đầu ra">
+         MVDR
+        </abbr>
+       </small>
+      </p>
+      <div class="row">
+       <select id="sim-set">
+        <option value="baseline">
+         Baseline dataset (8)
+        </option>
+        <option selected="" value="advanced">
+         Advanced dataset (1,000)
+        </option>
+       </select>
+       <select id="sim-waveform">
+        <option value="CW">
+         CW
+        </option>
+        <option value="CHIRP">
+         CHIRP
+        </option>
+        <option value="COMPOSITE">
+         COMPOSITE
+        </option>
+       </select>
+       <select id="sim-mode">
+        <option value="random">
+         Random
+        </option>
+        <option value="manual">
+         Manual
+        </option>
+       </select>
+       <span hidden="" id="sim-id-group">
+        <input id="sim-id" list="sim-ids" placeholder="scenario_0011"/>
+        <datalist id="sim-ids">
+        </datalist>
+       </span>
+       <button class="btn" id="sim-run" type="button">
+        Load Scenario &amp; View Results
+       </button>
+      </div>
+      <p aria-live="polite" class="data-status" id="sim-status">
+      </p>
+      <div class="cards" id="sim-metadata">
+      </div>
+     </div>
+     <div class="panel step" data-panel="1">
+      <h3 data-en="The 4-antenna CRPA system" data-vi="Hệ thống CRPA 4 anten">
+       Hệ thống CRPA 4 anten
+      </h3>
+      <p class="simple" data-en="The four antennas sit at different positions, so the jammer wave reaches each with a different phase. The system uses this to form a null." data-vi="Bốn anten đặt ở vị trí khác nhau nên sóng jammer đến mỗi anten lệch pha khác nhau. Hệ thống dùng sự khác biệt này để tạo vùng triệt nhiễu.">
+       Bốn anten đặt ở vị trí khác nhau nên sóng jammer đến mỗi anten lệch pha khác nhau. Hệ thống dùng sự khác biệt này để tạo vùng triệt nhiễu.
+      </p>
+      <details>
+       <summary data-en="Technical details" data-vi="Giải thích kỹ thuật">
+        Giải thích kỹ thuật
+       </summary>
+       <p>
+        UCA 4 phần tử, hướng mong muốn 0°. Hình bố trí mang tính minh họa.
+       </p>
+      </details>
+      <div class="row">
+       <label>
+        <input checked="" data-layer="ant" type="checkbox"/>
+        Antennas
+       </label>
+       <label>
+        <input checked="" data-layer="look" type="checkbox"/>
+        Look 0°
+       </label>
+       <label>
+        <input checked="" data-layer="jam" type="checkbox"/>
+        Jammer
+       </label>
+       <label>
+        <input checked="" data-layer="wave" type="checkbox"/>
+        Wave
+       </label>
+       <label>
+        <input checked="" data-layer="axis" type="checkbox"/>
+        X–Y
+       </label>
+      </div>
+      <div id="sim-uca">
+      </div>
+      <div class="cards" id="sim-system">
+      </div>
+     </div>
+     <div class="panel step" data-panel="2">
+      <h3 data-en="Four antenna input signals" data-vi="Tín hiệu tại 4 anten">
+       Tín hiệu tại 4 anten
+      </h3>
+      <p class="simple" data-en="Each antenna receives a mix of jammer and Gaussian noise." data-vi="Mỗi anten thu một hỗn hợp gồm jammer và nhiễu nền Gauss.">
+       Mỗi anten thu một hỗn hợp gồm jammer và nhiễu nền Gauss.
+      </p>
+      <details>
+       <summary data-en="Technical details" data-vi="Giải thích kỹ thuật">
+        Giải thích kỹ thuật
+       </summary>
+       <p>
+        X = X
+        <sub>
+         J
+        </sub>
+        + X
+        <sub>
+         N
+        </sub>
+        . Thuật toán chỉ dùng X và thông tin hệ thống, không dùng Ground Truth.
+       </p>
+      </details>
+      <div class="row">
+       <select id="sim-domain">
+        <option value="time">
+         Time domain
+        </option>
+        <option value="freq">
+         Frequency domain
+        </option>
+       </select>
+      </div>
+      <div class="grid2">
+       <figure>
+        <figcaption>
+         Antenna 1
+        </figcaption>
+        <canvas height="200" id="sim-in0">
+        </canvas>
+       </figure>
+       <figure>
+        <figcaption>
+         Antenna 2
+        </figcaption>
+        <canvas height="200" id="sim-in1">
+        </canvas>
+       </figure>
+       <figure>
+        <figcaption>
+         Antenna 3
+        </figcaption>
+        <canvas height="200" id="sim-in2">
+        </canvas>
+       </figure>
+       <figure>
+        <figcaption>
+         Antenna 4
+        </figcaption>
+        <canvas height="200" id="sim-in3">
+        </canvas>
+       </figure>
+      </div>
+     </div>
+     <div class="panel step" data-panel="3">
+      <h3 data-en="Before beamforming" data-vi="Trước khi thích nghi">
+       Trước khi thích nghi
+      </h3>
+      <p class="simple" data-en="Uniform weights place no null on the jammer. This is a reference pattern, not a third algorithm." data-vi="Trọng số đồng đều, chưa tạo null tại jammer nên nhiễu vẫn lọt vào. Đây là búp sóng tham chiếu, không phải thuật toán thứ ba.">
+       Trọng số đồng đều, chưa tạo null tại jammer nên nhiễu vẫn lọt vào. Đây là búp sóng tham chiếu, không phải thuật toán thứ ba.
+      </p>
+      <details>
+       <summary data-en="Technical details" data-vi="Giải thích kỹ thuật">
+        Giải thích kỹ thuật
+       </summary>
+       <p>
+        Chấm đỏ là AoA của jammer. Vòng tròn chia mức 15 dB, thang −60 đến 0 dB.
+       </p>
+      </details>
+      <canvas class="polar" id="sim-polar-before">
+      </canvas>
+      <div class="cards" id="sim-gain-before">
+      </div>
+     </div>
+     <div class="panel step" data-panel="4">
+      <h3 data-en="How does beamforming work?" data-vi="Adaptive Beamforming hoạt động thế nào?">
+       Adaptive Beamforming hoạt động thế nào?
+      </h3>
+      <p class="simple" data-en="The system adjusts each antenna’s amplitude and phase to keep 0° and reduce interference." data-vi="Hệ thống chỉnh biên độ và pha của từng anten để giữ hướng 0° và giảm nhiễu.">
+       Hệ thống chỉnh biên độ và pha của từng anten để giữ hướng 0° và giảm nhiễu.
+      </p>
+      <details>
+       <summary data-en="Technical details" data-vi="Giải thích kỹ thuật">
+        Giải thích kỹ thuật
+       </summary>
+       <p>
+        1) R = XXᴴ / K   2) w = R⁻¹a / (aᴴR⁻¹a), a = a(0°)   3) y = wᴴx
+       </p>
+      </details>
+      <div class="grid2">
+       <article>
+        <h4>
+         Baseline MVDR
+        </h4>
+        <p data-en="MVDR with fixed loading: R + 0.01·tr(R)/4·I." data-vi="MVDR với loading cố định: R + 0.01·tr(R)/4·I.">
+         MVDR với loading cố định: R + 0.01·tr(R)/4·I.
+        </p>
+       </article>
+       <article>
+        <h4>
+         Advanced Robust MVDR
+        </h4>
+        <p data-en="Adaptive loading: adds δI only when the condition number of R exceeds 1000." data-vi="Loading thích nghi: chỉ thêm δI khi số điều kiện của R vượt 1000.">
+         Loading thích nghi: chỉ thêm δI khi số điều kiện của R vượt 1000.
+        </p>
+       </article>
+      </div>
+      <p id="sim-loading">
+      </p>
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Antenna
+         </th>
+         <th>
+          Baseline
+         </th>
+         <th>
+          Advanced
+         </th>
+        </tr>
+       </thead>
+       <tbody id="sim-weights">
+       </tbody>
+      </table>
+     </div>
+     <div class="panel step" data-panel="5">
+      <h3 data-en="After beamforming" data-vi="Búp sóng sau xử lý">
+       Búp sóng sau xử lý
+      </h3>
+      <p class="simple" data-en="A deeper notch (null) at the jammer angle blocks more interference." data-vi="Vết lõm (null) tại hướng jammer càng sâu thì nhiễu càng bị chặn.">
+       Vết lõm (null) tại hướng jammer càng sâu thì nhiễu càng bị chặn.
+      </p>
+      <details>
+       <summary data-en="Technical details" data-vi="Giải thích kỹ thuật">
+        Giải thích kỹ thuật
+       </summary>
+       <p>
+        Ba đường cùng kịch bản, cùng thang dB, lấy từ beam_pattern trong JSON.
+       </p>
+      </details>
+      <div class="row">
+       <select id="sim-view">
+        <option value="overlay">
+         Overlay
+        </option>
+        <option value="side">
+         Side-by-side
+        </option>
+        <option value="0">
+         Before
+        </option>
+        <option value="1">
+         Baseline MVDR
+        </option>
+        <option value="2">
+         Advanced Robust MVDR
+        </option>
+       </select>
+       <button class="btn" id="sim-replay" type="button">
+        Replay
+       </button>
+      </div>
+      <p class="legend">
+       <span style="color:#8495aa">
+        ● Before
+       </span>
+       <span style="color:#35d6e7">
+        ● Baseline
+       </span>
+       <span style="color:#45d6a2">
+        ● Advanced
+       </span>
+       <span style="color:#ff6b6b">
+        ● Jammer
+       </span>
+      </p>
+      <div id="sim-after">
+      </div>
+      <div class="cards" id="sim-gain">
+      </div>
+      <div class="grid2">
+       <figure>
+        <figcaption>
+         0–359° (dB)
+        </figcaption>
+        <canvas height="260" id="sim-cut-full">
+        </canvas>
+       </figure>
+       <figure>
+        <figcaption>
+         Zoom: jammer ±20° (dB)
+        </figcaption>
+        <canvas height="260" id="sim-cut-zoom">
+        </canvas>
+       </figure>
+      </div>
+      <div class="row">
+       <select id="sim-algorithm">
+        <option value="Baseline MVDR">
+         Baseline MVDR
+        </option>
+        <option value="Advanced Robust MVDR">
+         Advanced Robust MVDR
+        </option>
+       </select>
+      </div>
+      <div class="grid2">
+       <figure>
+        <figcaption>
+         Output (time)
+        </figcaption>
+        <canvas height="200" id="sim-output-time">
+        </canvas>
+       </figure>
+       <figure>
+        <figcaption>
+         Output (spectrum)
+        </figcaption>
+        <canvas height="200" id="sim-output-spectrum">
+        </canvas>
+       </figure>
+      </div>
+     </div>
+     <div class="panel step" data-panel="6">
+      <h3 data-en="Performance evaluation" data-vi="Đánh giá hiệu năng">
+       Đánh giá hiệu năng
+      </h3>
+      <p class="simple" data-en="Higher is not always better: check the note on each card." data-vi="Không phải chỉ số nào cũng càng cao càng tốt: xem chú thích ở mỗi ô.">
+       Không phải chỉ số nào cũng càng cao càng tốt: xem chú thích ở mỗi ô.
+      </p>
+      <details>
+       <summary data-en="Technical details" data-vi="Giải thích kỹ thuật">
+        Giải thích kỹ thuật
+       </summary>
+       <p>
+        Suppression: mức giảm công suất jammer. INR: jammer so với nhiễu. Null depth: độ sâu vùng triệt. Noise power: nhiễu nền còn lại.
+       </p>
+      </details>
+      <div class="cards" id="sim-metrics">
+      </div>
+     </div>
+     <div class="panel step" data-panel="7">
+      <h3 data-en="Algorithm comparison" data-vi="So sánh hai thuật toán">
+       So sánh hai thuật toán
+      </h3>
+      <div id="sim-summary">
+      </div>
+      <button class="btn" id="sim-again" type="button">
+      </button>
+     </div>
+     <div class="row">
+      <button class="btn" data-en="← Back" data-vi="← Quay lại" id="sim-prev" type="button">
+       ← Quay lại
+      </button>
+      <button class="btn" data-en="Next →" data-vi="Tiếp theo →" id="sim-next" type="button">
+       Tiếp theo →
+      </button>
+     </div>
+    </section>
+    <section class="page-section" id="visualization">
+     <h2 data-en="Scenario visualization" data-vi="Trực quan hóa kịch bản">
+      Trực quan hóa kịch bản
+     </h2>
+     <div class="panel">
+      <b class="pg-info">
+       —
+      </b>
+      <br/>
+      <button class="pg-btn" onclick="showSection('simulator')" type="button">
+       Change scenario
+      </button>
+     </div>
+     <div class="pg-body" hidden="">
+      <div class="pg">
+       <article class="panel">
+        <h3>
+         F1 · Received signals (4 antennas)
+        </h3>
+        <small>
+         Antenna 1
+        </small>
+        <canvas height="220" id="v-in0">
+        </canvas>
+        <small>
+         Antenna 2
+        </small>
+        <canvas height="220" id="v-in1">
+        </canvas>
+        <small>
+         Antenna 3
+        </small>
+        <canvas height="220" id="v-in2">
+        </canvas>
+        <small>
+         Antenna 4
+        </small>
+        <canvas height="220" id="v-in3">
+        </canvas>
+       </article>
+       <article class="panel">
+        <h3>
+         F2 · Input spectrum
+        </h3>
+        <small>
+         Antenna 1
+        </small>
+        <canvas height="220" id="v-sp0">
+        </canvas>
+        <small>
+         Antenna 2
+        </small>
+        <canvas height="220" id="v-sp1">
+        </canvas>
+        <small>
+         Antenna 3
+        </small>
+        <canvas height="220" id="v-sp2">
+        </canvas>
+        <small>
+         Antenna 4
+        </small>
+        <canvas height="220" id="v-sp3">
+        </canvas>
+       </article>
+       <article class="panel">
+        <h3>
+         F3 · Spatial response
+        </h3>
+        <canvas id="v-polar">
+        </canvas>
+        <small>
+         Xám: Before · Xanh dương: Baseline · Xanh lá: Advanced · Đỏ: Jammer
+        </small>
+       </article>
+       <article class="panel">
+        <h3>
+         F4 · Covariance matrix |R|
+        </h3>
+        <table id="v-cov">
+        </table>
+       </article>
+       <article class="panel">
+        <h3>
+         F5 · Beamformed output
+        </h3>
+        <select id="v-alg">
+         <option>
+          Baseline MVDR
+         </option>
+         <option>
+          Advanced Robust MVDR
+         </option>
+        </select>
+        <canvas height="220" id="v-out">
+        </canvas>
+        <canvas height="220" id="v-outsp">
+        </canvas>
+       </article>
+       <article class="panel">
+        <h3>
+         F6 · Complex beamforming weights
+        </h3>
+        <canvas height="220" id="v-weights">
+        </canvas>
+        <table id="v-wtable">
+        </table>
+       </article>
+      </div>
+     </div>
+    </section>
+    <section class="page-section" id="evaluation">
+     <h2 data-en="Scenario evaluation" data-vi="Đánh giá kịch bản">
+      Đánh giá kịch bản
+     </h2>
+     <div class="panel">
+      <b class="pg-info">
+       —
+      </b>
+      <br/>
+      <button class="pg-btn" onclick="showSection('simulator')" type="button">
+       Change scenario
+      </button>
+     </div>
+     <div class="pg-body" hidden="">
+      <article class="panel">
+       <h3>
+        F7 · Input and output power
+       </h3>
+       <div id="e-power">
+       </div>
+      </article>
+      <article class="panel">
+       <h3>
+        F8 · Per-scenario metrics
+       </h3>
+       <table id="e-table">
+       </table>
+      </article>
+      <article class="panel">
+       <h3>
+        Artifacts (8 figures + evaluation.json)
+       </h3>
+       <button class="pg-btn" id="e-art-btn" type="button">
+        Generate figures
+       </button>
+       <div class="pg" id="e-art">
+       </div>
+      </article>
+      <article class="panel">
+       <h3>
+        How to read these results
+       </h3>
+       <p data-en="Suppression = 10·log10(P_J,in / P_J,out), higher is better. Lower output INR is better. Larger null depth is deeper. Noise output power monitors distortion." data-vi="Suppression = 10·log10(P_J,in / P_J,out), càng cao càng tốt. Output INR càng thấp càng tốt. Null depth càng lớn càng sâu. Noise output power dùng để theo dõi méo.">
+        Suppression = 10·log10(P_J,in / P_J,out), càng cao càng tốt. Output INR càng thấp càng tốt. Null depth càng lớn càng sâu. Noise output power dùng để theo dõi méo.
+       </p>
+      </article>
+     </div>
+    </section>
+    <footer class="footer">
+     <span>
+      TEAM 2A · DSP PROJECT 2026
+     </span>
+     <span>
+      CRPA ADAPTIVE BEAMFORMING FOR GNSS ANTI-JAMMING
+     </span>
+    </footer>
+   </main>
+  </div>
+  <script src="assets/js/main.js">
+  </script>
+ </body>
+</html>

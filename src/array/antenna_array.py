@@ -1,89 +1,35 @@
 import numpy as np
 
-C = 299792458             
-FREQUENCY = 1575.42e6     
+NUM_ANTENNAS = 4
+C = 3e8
+FREQUENCY = 1575.42e6
 
 WAVELENGTH = C / FREQUENCY
-NUM_ANTENNAS = 4
+ANTENNA_SPACING = WAVELENGTH / 2
+UCA_RADIUS = ANTENNA_SPACING / np.sqrt(2)
 
-D = WAVELENGTH / 2
-
-RADIUS = D / np.sqrt(2)
 
 def get_antenna_positions():
-    # Trả về toạ đọ (x, y) của 4 anten UCA.
+    angles = np.deg2rad([90, 0, 270, 180])
 
-    positions = np.array([
-        [0, RADIUS],
-        [RADIUS, 0],
-        [0, -RADIUS],
-        [-RADIUS, 0]
-    ])
+    x = UCA_RADIUS * np.cos(angles)
+    y = UCA_RADIUS * np.sin(angles)
 
-    return positions
+    return np.column_stack((x, y))
 
-def steering_vector(angle_deg):
-    """
-    Tính steering vector cho sóng đến từ góc angle_deg.
 
-    Góc 0 độ: trục +X
-    óc 90 độ: trục +Y
-    """
+def steering_vector(theta_deg, antenna_positions=None, wavelength=None):
+    if antenna_positions is None:
+        antenna_positions = get_antenna_positions()
 
-    positions = get_antenna_positions()
+    if wavelength is None:
+        wavelength = WAVELENGTH
 
-    angle_rad = np.deg2rad(angle_deg)
+    theta = np.deg2rad(theta_deg)
 
-    # Vector hướng sóng trong mô hình 2D
-    direction = np.array([
-        np.cos(angle_rad),
-        np.sin(angle_rad)
-    ])
-
-    # Tính độ lệch pha tại từng anten
-    phase = (
-        -2 * np.pi / WAVELENGTH
-        * (positions @ direction)
+    phase = -2j * np.pi / wavelength * (
+        antenna_positions[:, 0] * np.cos(theta)
+        + antenna_positions[:, 1] * np.sin(theta)
     )
 
-    # Steering vector
-    a = np.exp(1j * phase)
-
-    return a
-
-if __name__ == "__main__":
-
-    positions = get_antenna_positions()
-
-    print("THÔNG SỐ HỆ THỐNG:")
-    print(f"Số anten: {NUM_ANTENNAS}")
-    print(f"Tần số: {FREQUENCY / 1e6:.2f} MHz")
-    print(f"Bước sóng: {WAVELENGTH:.6f} m")
-    print(f"Khoảng cách anten: {D:.6f} m")
-    print(f"Bán kính UCA: {RADIUS:.6f} m")
-
-    print("\nTOẠ ĐỘ ANTEN:")
-
-    for i, (x, y) in enumerate(positions):
-        print(
-            f"Anten {i+1}: "
-            f"x = {x:.6f} m, y = {y:.6f} m"
-        )
-
-    # Thu sóng vector từ góc 60 độ
-    jammer_angle = 60
-
-    a = steering_vector(jammer_angle)
-
-    print("\nSTEERING VECTOR:")
-    print(f"Góc sóng đến: {jammer_angle} độ")
-
-    for i in range(NUM_ANTENNAS):
-        amplitude = np.abs(a[i])
-        phase_deg = np.angle(a[i], deg=True)
-
-        print(
-            f"Anten {i+1}: "
-            f"Độ lớn = {amplitude:.4f}, "
-            f"Pha = {phase_deg:.2f} độ"
-        )
+    return np.exp(phase)

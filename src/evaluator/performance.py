@@ -1,98 +1,49 @@
 import numpy as np
 
-from src.data_generator.data_generator import generate_received_data
-from src.algorithm.covariance import calculate_covariance
 from src.array.antenna_array import steering_vector
-from src.algorithm.mvdr import (
-    LOOK_ANGLE,
-    JAMMER_ANGLE,
-    calculate_mvdr_weights
-)
 
 
-def calculate_power(signal):
-    """Tính công suất trung bình của tín hiệu."""
-    return np.mean(np.abs(signal) ** 2)
+def evaluate_performance(w, X_J, X_N, theta_J, antenna_positions, wavelength, X_D=None):
+    M, K = X_J.shape
+    steer = lambda angle: steering_vector(angle, antenna_positions, wavelength)
+    power = lambda x: np.mean(np.abs(x) ** 2)
+    w_eval = w / np.linalg.norm(w)
 
+    P_J_in, P_N_in = power(X_J), power(X_N)
+    P_J_out, P_N_out = power(w_eval.conj() @ X_J), power(w_eval.conj() @ X_N)
+    input_inr = 10 * np.log10(P_J_in / P_N_in)
+    output_inr = 10 * np.log10(P_J_out / P_N_out)
 
-if __name__ == "__main__":
+    angles = np.arange(360)
+    steering = np.array([steer(a) for a in angles])
+    pattern_before = np.abs(np.ones(M).conj() @ steering.T)
+    pattern_after = np.abs(w.conj() @ steering.T)
+    null_depth = -20 * np.log10(np.abs(w.conj() @ steer(theta_J)) / pattern_after.max())
 
-    print("MVDR PERFORMANCE EVALUATION")
+    look_gain = 20 * np.log10(max(abs(w_eval.conj() @ steer(0)), 1e-12) / np.sqrt(M))
+    output_sinr = sinr_improvement = np.nan
+    if X_D is not None and np.any(X_D):
+        input_sinr = 10 * np.log10(power(X_D) / (P_J_in + P_N_in))
+        output_sinr = 10 * np.log10(power(w_eval.conj() @ X_D) / (P_J_out + P_N_out))
+        sinr_improvement = output_sinr - input_sinr
 
-    # Sinh dữ liệu
-    X, jammer, jammer_received, noise = (
-        generate_received_data()
-    )
-
-    # Tính covariance và trọng số MVDR
-    Rxx = calculate_covariance(X)
-    a_look = steering_vector(LOOK_ANGLE)
-
-    w, R_loaded, loading_factor = (
-        calculate_mvdr_weights(Rxx, a_look)
-    )
-
-    # Tách riêng đầu ra của jammer và noise
-    y_jammer = np.conj(w) @ jammer_received
-    y_noise = np.conj(w) @ noise
-
-    # Tín hiệu tổng ở đầu ra
-    y_total = np.conj(w) @ X
-
-    # Công suất jammer trước và sau xử lý
-    jammer_input_power = calculate_power(
-        jammer_received[0]
-    )
-
-    jammer_output_power = calculate_power(
-        y_jammer
-    )
-
-    # Công suất noise trước và sau xử lý
-    noise_input_power = calculate_power(
-        noise[0]
-    )
-
-    noise_output_power = calculate_power(
-        y_noise
-    )
-
-    # Công suất tổng đầu ra
-    total_output_power = calculate_power(
-        y_total
-    )
-
-    # Mức suy giảm jammer
-    jammer_suppression_db = 10 * np.log10(
-        jammer_input_power / jammer_output_power
-    )
-
-    print("\nJAMMER:")
-    print(
-        f"Jammer input power: "
-        f"{jammer_input_power:.8f}"
-    )
-    print(
-        f"Jammer output power: "
-        f"{jammer_output_power:.8f}"
-    )
-    print(
-        f"Jammer suppression: "
-        f"{jammer_suppression_db:.4f} dB"
-    )
-
-    print("\nBACKGROUND NOISE:")
-    print(
-        f"Noise input power (anten 1): "
-        f"{noise_input_power:.8f}"
-    )
-    print(
-        f"Noise output power: "
-        f"{noise_output_power:.8f}"
-    )
-
-    print("\nTOTAL OUTPUT:")
-    print(
-        f"Total output power: "
-        f"{total_output_power:.8f}"
-    )
+    return {
+        "output_sinr_db": output_sinr,
+        "sinr_improvement_db": sinr_improvement,
+        "look_gain_db": look_gain,
+        "jammer_suppression_db": 10 * np.log10(P_J_in / P_J_out),
+        "input_inr_db": input_inr,
+        "output_inr_db": output_inr,
+        "inr_improvement_db": input_inr - output_inr,
+        "null_depth_db": null_depth,
+        "computational_complexity": "O(M^2 K + M^3)",
+        "jammer_input_power": P_J_in,
+        "jammer_output_power": P_J_out,
+        "noise_input_power": P_N_in,
+        "noise_output_power": P_N_out,
+        "weight_norm": np.linalg.norm(w),
+        "reference_response": np.vdot(w, steer(0)),
+        "angles": angles,
+        "beam_pattern_before": pattern_before / pattern_before.max(),
+        "beam_pattern_after": pattern_after / pattern_after.max(),
+    }

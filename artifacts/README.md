@@ -1,5 +1,3 @@
 # Artifacts
 
-Place run results, plots, demo images, experiment logs, and other evidence here.
-
-Do not use this folder as a replacement for source code or work logs. Each artifact should include a short description of how it was generated.
+`scenarios/<dataset>/<WAVEFORM>/<scenario>/`: 01_array_geometry, 02_received_signals, 03_input_spectra, 04_covariance_matrix, 05_beam_patterns, 06_complex_weights, 07_beamformed_output, 08_metrics (.png) và evaluation.json.
