@@ -398,7 +398,7 @@ function renderMetrics(b, a) {
         <table><tr><th>Metric</th><th>Baseline</th><th>Advanced</th></tr>${list.map(([k, l]) => `<tr><td>${l}</td><td>${(+b[k]).toFixed(3)}</td><td>${(+a[k]).toFixed(3)}</td></tr>`).join("")}</table>`;
     fetch("assets/data/summary.json").then(r => r.json()).then(s => {
         const k = "jammer_suppression_db";
-        $("sim-summary").insertAdjacentHTML("beforeend", `<p class="simple">${simText("Trung bình toàn bộ dataset, suppression", "Full-dataset mean suppression")}: Baseline <b>${s[BASE][k].toFixed(2)} dB</b>, Advanced <b>${s[ADV][k].toFixed(2)} dB</b></p>`);
+        $("sim-summary").insertAdjacentHTML("beforeend", `<p class="simple">${simText("Trung bình Advanced dataset (1.000 kịch bản), suppression", "Advanced dataset (1,000 scenarios) mean suppression")}: Baseline <b>${s[BASE][k].toFixed(2)} dB</b>, Advanced <b>${s[ADV][k].toFixed(2)} dB</b></p>`);
     }).catch(() => {});
     $("sim-again").textContent = simText("Chọn kịch bản khác", "Try another scenario");
 }
@@ -460,10 +460,32 @@ function renderPages() {
             `<tr><td>A${i + 1}</td><td>${re.toFixed(5)} ${im < 0 ? "−" : "+"} j${Math.abs(im).toFixed(5)}</td><td>${Math.hypot(re, im).toFixed(5)}</td><td>${(Math.atan2(im, re) * 180 / Math.PI).toFixed(2)}</td></tr>`).join("");
     }
     const b = base.metrics, a = adv.metrics;
-    $("e-power").innerHTML = [["Jammer · input", "jammer_input_power"], ["Jammer · output", "jammer_output_power"], ["Noise · input", "noise_input_power"], ["Noise · output", "noise_output_power"]].map(([label, k]) => {
-        const max = Math.max(b.jammer_input_power, b.noise_input_power);
-        return `<p>${label}</p><div class="bar" style="width:${b[k] / max * 100}%"></div><div class="bar" style="width:${a[k] / max * 100}%"></div><small>Baseline ${b[k].toExponential(2)} · Advanced ${a[k].toExponential(2)}</small>`;
-    }).join("");
+    const powerRows = [
+        ["Jammer · input", "jammer_input_power"],
+        ["Jammer · output", "jammer_output_power"],
+        ["Noise · input", "noise_input_power"],
+        ["Noise · output", "noise_output_power"]
+    ];
+    const powerMax = Math.max(
+        ...powerRows.flatMap(([, key]) => [b[key], a[key]]).map(Number),
+        1e-12
+    );
+    $("e-power").innerHTML = `
+        <div class="power-legend">
+            <span><i class="baseline"></i>Baseline MVDR</span>
+            <span><i class="advanced"></i>Advanced Robust MVDR</span>
+        </div>
+        ${powerRows.map(([label, key]) => {
+            const baselineWidth = Math.min(100, Number(b[key]) / powerMax * 100);
+            const advancedWidth = Math.min(100, Number(a[key]) / powerMax * 100);
+            return `<div class="power-row">
+                <strong>${label}</strong>
+                <div class="power-bar-track"><div class="power-bar-fill baseline" style="width:${baselineWidth}%"></div></div>
+                <div class="power-bar-track"><div class="power-bar-fill advanced" style="width:${advancedWidth}%"></div></div>
+                <small>Baseline ${Number(b[key]).toExponential(2)} · Advanced ${Number(a[key]).toExponential(2)}</small>
+            </div>`;
+        }).join("")}`;
+
     $("e-table").innerHTML = "<tr><th>Metric</th><th>Baseline MVDR</th><th>Advanced Robust MVDR</th><th>Interpretation</th></tr>" +
         [["Jammer suppression (dB)", "jammer_suppression_db", "Higher is better"], ["Input INR (dB)", "input_inr_db", "Input condition"], ["Output INR (dB)", "output_inr_db", "Lower is better"],
          ["INR improvement (dB)", "inr_improvement_db", "Higher is better"], ["Null depth (dB)", "null_depth_db", "Higher is deeper"], ["Jammer input power", "jammer_input_power", "Reference"],
@@ -717,12 +739,17 @@ function initializeEvaluation() {
 }
 
 window.addEventListener("resize", () => {
+    if (!simulator.scenario) return;
+
     const simulatorSection = document.getElementById("simulator");
-    if (
-        simulator.scenario &&
-        simulatorSection?.classList.contains("active")
-    ) {
+    const visualizationSection = document.getElementById("visualization");
+
+    if (simulatorSection?.classList.contains("active")) {
         renderSimulator(simulator.scenario);
+    }
+
+    if (visualizationSection?.classList.contains("active")) {
+        renderPages();
     }
 });
 
