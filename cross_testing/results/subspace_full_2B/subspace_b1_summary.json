@@ -1,0 +1,32 @@
+{
+  "Baseline MVDR": {
+    "scenarios": 1000,
+    "valid": 1000,
+    "rejected": 0,
+    "passed": 472,
+    "pass_rate_pct": 47.2,
+    "mean_output_inr_db": 3.5643964574821467,
+    "mean_jammer_suppression_db": 40.83900217627758,
+    "mean_noise_output_power": 3142.8215836748786
+  },
+  "Advanced Robust MVDR": {
+    "scenarios": 1000,
+    "valid": 1000,
+    "rejected": 0,
+    "passed": 581,
+    "pass_rate_pct": 58.1,
+    "mean_output_inr_db": -2.4487193925210553,
+    "mean_jammer_suppression_db": 46.17831612006742,
+    "mean_noise_output_power": 5302.229239329902
+  },
+  "Subspace Nulling": {
+    "scenarios": 1000,
+    "valid": 956,
+    "rejected": 44,
+    "passed": 802,
+    "pass_rate_pct": 83.89121338912133,
+    "mean_output_inr_db": -21.80396193907805,
+    "mean_jammer_suppression_db": 66.42826374981242,
+    "mean_noise_output_power": 10719.086646047712
+  }
+}
