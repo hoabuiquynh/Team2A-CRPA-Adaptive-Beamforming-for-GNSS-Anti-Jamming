@@ -1,13 +1,15 @@
 {
     "scenario_id": 470,
     "waveform": "Chirp",
+    "theta_deg": 114.0,
     "jnr_db": 10,
     "jammer_power": 10.0,
     "noise_power": 1.0,
     "center_frequency": 100000.0,
-    "bandwidth": 133983.52131786823,
-    "sweep_rate": 130843282.5369807,
+    "bandwidth": 98616.55667081574,
+    "sweep_rate": 96305231.1238435,
     "initial_phase": 5.893211449264967,
     "seed": 1646547875,
-    "theta_deg": 247.0
+    "desired_snr_db": 0,
+    "desired_doa_offset_deg": 0.5965867835457519
 }

@@ -1,0 +1,11 @@
+{
+    "scenario_id": 36,
+    "waveform": "CW",
+    "jnr_db": 15,
+    "jammer_power": 31.622776601683793,
+    "noise_power": 1.0,
+    "jammer_frequency": 100000.0,
+    "initial_phase": 0.32372681951522314,
+    "seed": 2640704282,
+    "theta_deg": 235.0
+}

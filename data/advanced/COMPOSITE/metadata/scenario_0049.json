@@ -1,14 +1,17 @@
 {
     "scenario_id": 49,
     "waveform": "Composite",
+    "theta_deg": 179.0,
     "jnr_db": -5,
     "jammer_power": 0.31622776601683794,
     "noise_power": 1.0,
     "cw_frequency": 100000.0,
     "chirp_center_frequency": 100000.0,
-    "chirp_bandwidth": 53966.255544203785,
-    "sweep_rate": 52701421.42988651,
-    "initial_phase": 4.651971848994958,
+    "chirp_bandwidth": 53849.867537089216,
+    "sweep_rate": 52587761.26668869,
+    "cw_initial_phase": 4.651971848994958,
+    "chirp_initial_phase": 5.601502078787126,
     "seed": 19616858,
-    "theta_deg": 134.0
+    "desired_snr_db": -10,
+    "desired_doa_offset_deg": -0.6799804241290301
 }

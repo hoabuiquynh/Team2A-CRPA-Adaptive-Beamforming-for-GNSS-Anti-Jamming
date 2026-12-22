@@ -1,18 +1,24 @@
 {
-  "Baseline MVDR": {
-    "jammer_suppression_db": 31.61206991895591,
-    "input_inr_db": 12.499696814212031,
-    "output_inr_db": -19.09814276929125,
-    "inr_improvement_db": 31.597839583503287,
-    "null_depth_db": 37.11066846285867,
-    "noise_output_power": 0.9972908631176576
-  },
-  "Advanced Robust MVDR": {
-    "jammer_suppression_db": 34.09411192159382,
-    "input_inr_db": 12.499696814212031,
-    "output_inr_db": -21.576960636911593,
-    "inr_improvement_db": 34.07665745112362,
-    "null_depth_db": 39.583429250470886,
-    "noise_output_power": 0.9965501193417815
-  }
+    "Advanced Robust MVDR": {
+        "jammer_suppression_db": 33.95037575162524,
+        "input_inr_db": 12.499696827965803,
+        "output_inr_db": -19.35411726832463,
+        "inr_improvement_db": 31.853814096290435,
+        "null_depth_db": 36.66444329475495,
+        "noise_output_power": 1.1276234549002666,
+        "output_sinr_db": 0.43794332047622947,
+        "sinr_improvement_db": 14.530667140077579,
+        "look_gain_db": -3.934356187798282
+    },
+    "Baseline MVDR": {
+        "jammer_suppression_db": 32.365534457945664,
+        "input_inr_db": 12.499696827965803,
+        "output_inr_db": -17.142433016490017,
+        "inr_improvement_db": 29.64212984445582,
+        "null_depth_db": 34.58094445827225,
+        "noise_output_power": 0.8569499315444016,
+        "output_sinr_db": 1.1874276610907677,
+        "sinr_improvement_db": 15.280151480692117,
+        "look_gain_db": -3.303535164988143
+    }
 }

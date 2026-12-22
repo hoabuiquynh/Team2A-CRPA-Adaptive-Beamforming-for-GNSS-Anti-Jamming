@@ -17,10 +17,10 @@ def evaluate_dataset(data_root):
     rows = []
     for waveform in WAVEFORMS:
         for path in sorted((Path(data_root) / waveform / "inference").glob("*.npz")):
-            inf, gt, _ = report.load_scenario(data_root, waveform, path.stem)
+            inf, gt, meta = report.load_scenario(data_root, waveform, path.stem)
             for name, run in report.run_algorithms(inf).items():
                 m = report.evaluate(inf, gt, run["w"])
-                rows.append({"waveform": waveform, "scenario": path.stem, "algorithm": name, "theta_j": float(gt["theta_J"]),
+                rows.append({"waveform": waveform, "scenario": path.stem, "jnr_db": int(meta["jnr_db"]), "algorithm": name, "theta_j": float(gt["theta_J"]),
                              **{k: float(m[k]) for k in METRICS + POWERS}, "diagonal_loading": run["loading"],
                              "status": "PASS" if m["output_inr_db"] <= 0 else "FAIL"})
     return pd.DataFrame(rows)
@@ -45,3 +45,13 @@ if __name__ == "__main__":
     for waveform in WAVEFORMS:
         for scenario in sorted(df[df.waveform == waveform].scenario.unique())[: args.artifacts]:
             report.scenario_artifacts(args.dataset, waveform, scenario)
+
+    by_jnr = (
+        df.groupby(["jnr_db", "algorithm"])[METRICS]
+        .mean()
+        .reset_index()
+    )
+
+    by_jnr.to_csv(root / "summary_by_jnr.csv", index=False)
+    print("\nSummary by JNR:")
+    print(by_jnr.to_string(index=False, float_format=lambda x: f"{x:.3f}"))        

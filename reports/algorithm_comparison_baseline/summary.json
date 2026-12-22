@@ -1,0 +1,24 @@
+{
+    "Advanced Robust MVDR": {
+        "jammer_suppression_db": 56.07321988540319,
+        "input_inr_db": 20.009660005569458,
+        "output_inr_db": -30.08679005989963,
+        "inr_improvement_db": 50.09645006546909,
+        "null_depth_db": 56.07698515397017,
+        "noise_output_power": 0.2520238521118951,
+        "output_sinr_db": null,
+        "sinr_improvement_db": null,
+        "look_gain_db": -0.02161959368762486
+    },
+    "Baseline MVDR": {
+        "jammer_suppression_db": 56.47974476727866,
+        "input_inr_db": 20.009660005569458,
+        "output_inr_db": -30.495923826951973,
+        "inr_improvement_db": 50.505583832521424,
+        "null_depth_db": 56.48361905149159,
+        "noise_output_power": 0.252175865994142,
+        "output_sinr_db": null,
+        "sinr_improvement_db": null,
+        "look_gain_db": -0.013325299504328422
+    }
+}

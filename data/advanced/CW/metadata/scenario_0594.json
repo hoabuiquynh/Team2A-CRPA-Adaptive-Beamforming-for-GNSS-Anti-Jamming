@@ -1,11 +1,13 @@
 {
     "scenario_id": 594,
     "waveform": "CW",
+    "theta_deg": 42.0,
     "jnr_db": 10,
     "jammer_power": 10.0,
     "noise_power": 1.0,
     "jammer_frequency": 100000.0,
     "initial_phase": 4.263847478318571,
     "seed": 2904712766,
-    "theta_deg": 117.0
+    "desired_snr_db": 0,
+    "desired_doa_offset_deg": -2.555974953794043
 }

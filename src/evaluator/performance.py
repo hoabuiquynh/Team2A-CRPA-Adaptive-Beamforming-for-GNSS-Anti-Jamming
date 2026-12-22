@@ -10,7 +10,8 @@ def evaluate_performance(w, X_J, X_N, theta_J, antenna_positions, wavelength, X_
     w_eval = w / np.linalg.norm(w)
 
     P_J_in, P_N_in = power(X_J), power(X_N)
-    P_J_out, P_N_out = power(w_eval.conj() @ X_J), power(w_eval.conj() @ X_N)
+    P_J_out = power(w.conj() @ X_J)
+    P_N_out = power(w.conj() @ X_N)
     input_inr = 10 * np.log10(P_J_in / P_N_in)
     output_inr = 10 * np.log10(P_J_out / P_N_out)
 
@@ -24,7 +25,9 @@ def evaluate_performance(w, X_J, X_N, theta_J, antenna_positions, wavelength, X_
     output_sinr = sinr_improvement = np.nan
     if X_D is not None and np.any(X_D):
         input_sinr = 10 * np.log10(power(X_D) / (P_J_in + P_N_in))
-        output_sinr = 10 * np.log10(power(w_eval.conj() @ X_D) / (P_J_out + P_N_out))
+        output_sinr = 10 * np.log10(
+            power(w.conj() @ X_D) / (P_J_out + P_N_out)
+        )
         sinr_improvement = output_sinr - input_sinr
 
     return {
