@@ -1,0 +1,14 @@
+{
+    "scenario_id": 649,
+    "waveform": "Composite",
+    "jnr_db": 5,
+    "jammer_power": 3.1622776601683795,
+    "noise_power": 1.0,
+    "cw_frequency": 100000.0,
+    "chirp_center_frequency": 100000.0,
+    "chirp_bandwidth": 85434.78980313966,
+    "sweep_rate": 83432411.91712858,
+    "initial_phase": 3.9279546352427595,
+    "seed": 3960387012,
+    "theta_deg": 273.0
+}

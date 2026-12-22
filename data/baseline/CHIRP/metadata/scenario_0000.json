@@ -9,5 +9,7 @@
     "sweep_rate": 97656250.0,
     "initial_phase": 4.862909272689599,
     "seed": 42,
-    "theta_deg": 60.0
+    "theta_deg": 60.0,
+    "desired_snr_db": null,
+    "desired_doa_offset_deg": 0.0
 }

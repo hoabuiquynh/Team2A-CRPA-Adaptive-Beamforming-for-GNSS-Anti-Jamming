@@ -1,0 +1,13 @@
+{
+    "scenario_id": 428,
+    "waveform": "Chirp",
+    "jnr_db": 0,
+    "jammer_power": 1.0,
+    "noise_power": 1.0,
+    "center_frequency": 100000.0,
+    "bandwidth": 175928.53812858218,
+    "sweep_rate": 171805213.01619354,
+    "initial_phase": 2.3327418252949284,
+    "seed": 2760087008,
+    "theta_deg": 159.0
+}

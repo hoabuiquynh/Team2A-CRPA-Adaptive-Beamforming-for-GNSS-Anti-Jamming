@@ -1,0 +1,60 @@
+{
+  "dataset": "advanced",
+  "waveform": "COMPOSITE",
+  "scenario": "scenario_0001",
+  "metadata": {
+    "scenario_id": 1,
+    "waveform": "Composite",
+    "theta_deg": 102.0,
+    "jnr_db": 15,
+    "jammer_power": 31.622776601683793,
+    "noise_power": 1.0,
+    "cw_frequency": 100000.0,
+    "chirp_center_frequency": 100000.0,
+    "chirp_bandwidth": 120224.44765855362,
+    "sweep_rate": 117406687.16655627,
+    "cw_initial_phase": 5.4700796665717935,
+    "chirp_initial_phase": 6.188002334168462,
+    "seed": 2351327623,
+    "desired_snr_db": 0,
+    "desired_doa_offset_deg": -1.606314500547623
+  },
+  "algorithms": {
+    "Baseline MVDR": {
+      "diagonal_loading": null,
+      "metrics": {
+        "output_sinr_db": 0.8536490875257903,
+        "sinr_improvement_db": 16.346820779420323,
+        "look_gain_db": -3.4349853011416016,
+        "jammer_suppression_db": 38.99392964412993,
+        "input_inr_db": 15.178488731384277,
+        "output_inr_db": -21.17074980692353,
+        "inr_improvement_db": 36.34923853830781,
+        "null_depth_db": 41.89763118536139,
+        "jammer_input_power": 31.62277603149414,
+        "jammer_output_power": 0.003986640071720503,
+        "noise_input_power": 0.9597346782684326,
+        "noise_output_power": 0.5220138291477243,
+        "weight_norm": 0.7425390009841093
+      }
+    },
+    "Advanced Robust MVDR": {
+      "diagonal_loading": 0.0,
+      "metrics": {
+        "output_sinr_db": 0.607658242428897,
+        "sinr_improvement_db": 16.10082993432343,
+        "look_gain_db": -3.590975570378412,
+        "jammer_suppression_db": 42.854879059421165,
+        "input_inr_db": 15.178488731384277,
+        "output_inr_db": -25.177034291493797,
+        "inr_improvement_db": 40.355523022878074,
+        "null_depth_db": 45.9315668188532,
+        "jammer_input_power": 31.62277603149414,
+        "jammer_output_power": 0.001638747666287063,
+        "noise_input_power": 0.9597346782684326,
+        "noise_output_power": 0.5397784170516016,
+        "weight_norm": 0.7559947557411544
+      }
+    }
+  }
+}
