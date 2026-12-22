@@ -1,0 +1,36 @@
+[
+  {
+    "dataset":"2B",
+    "algorithm":"Advanced Robust MVDR",
+    "scenarios":1000,
+    "passed":581,
+    "failed":419,
+    "pass_rate_pct":58.1,
+    "jammer_suppression_db":46.1783161201,
+    "input_inr_db":43.3081656342,
+    "output_inr_db":-2.4487193925,
+    "inr_improvement_db":45.7568850267,
+    "null_depth_db":45.9830614482,
+    "noise_output_power":5302.2292393299,
+    "output_sinr_db":null,
+    "sinr_improvement_db":null,
+    "look_gain_db":-5.6436154799
+  },
+  {
+    "dataset":"2B",
+    "algorithm":"Baseline MVDR",
+    "scenarios":1000,
+    "passed":472,
+    "failed":528,
+    "pass_rate_pct":47.2,
+    "jammer_suppression_db":40.8390021763,
+    "input_inr_db":43.3081656342,
+    "output_inr_db":3.5643964575,
+    "inr_improvement_db":39.7437691767,
+    "null_depth_db":41.5599503743,
+    "noise_output_power":3142.8215836749,
+    "output_sinr_db":null,
+    "sinr_improvement_db":null,
+    "look_gain_db":-4.9620385281
+  }
+]
